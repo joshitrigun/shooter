@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Blitz — 3D FPS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="ui">
+    <header id="title-header">
+      <h1>Arena Blitz</h1>
+      <p class="subtitle">1v1 arena shooter</p>
+    </header>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <span class="hud-badge" id="hud-difficulty">Normal</span>
+        <span class="hud-timer" id="hud-timer">0:00</span>
+      </div>
+      <div class="hud-bottom">
+        <div class="hud-card">
+          <div class="hud-card-head">
+            <span class="label">You</span>
+            <span class="hp-value" id="player-hp-text">100</span>
+          </div>
+          <div class="bar"><div id="player-hp" class="fill player"></div></div>
+        </div>
+        <div class="hud-center">
+          <span class="weapon-label" id="weapon-status">READY</span>
+          <div class="reload-track">
+            <div id="reload-fill" class="reload-fill"></div>
+          </div>
+          <span class="distance" id="hud-distance">— m to Ryu</span>
+        </div>
+        <div class="hud-card">
+          <div class="hud-card-head">
+            <span class="label">Ryu</span>
+            <span class="hp-value" id="enemy-hp-text">100</span>
+          </div>
+          <div class="bar"><div id="enemy-hp" class="fill enemy"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-screen">
+      <p>Survive the arena. Defeat Ryu straight ahead.</p>
+      <ul>
+        <li><strong>Mouse</strong> Aim (move to look around)</li>
+        <li><strong>Left click</strong> Shoot</li>
+        <li><kbd>↑</kbd> <kbd>↓</kbd> Move forward / back</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> Turn (optional)</li>
+        <li><kbd>Space</kbd> Shoot (optional)</li>
+        <li><kbd>Esc</kbd> Release mouse</li>
+      </ul>
+      <div class="difficulty-picker" id="difficulty-picker-start">
+        <span class="picker-label">Difficulty</span>
+        <div class="diff-options" role="radiogroup" aria-label="Difficulty">
+          <label class="diff-option">
+            <input type="radio" class="diff-radio" name="difficulty" value="easy" />
+            <span>Easy</span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" class="diff-radio" name="difficulty" value="normal" checked />
+            <span>Normal</span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" class="diff-radio" name="difficulty" value="hard" />
+            <span>Hard</span>
+          </label>
+        </div>
+        <p class="diff-hint" id="diff-hint">Selected: Normal</p>
+      </div>
+      <button type="button" id="start-btn">Enter Arena</button>
+    </div>
+
+    <div id="end-screen" class="hidden">
+      <h2 id="end-title"></h2>
+      <p id="end-message"></p>
+      <div class="difficulty-picker" id="difficulty-picker-end">
+        <span class="picker-label">Difficulty</span>
+        <div class="diff-options" role="radiogroup" aria-label="Difficulty">
+          <label class="diff-option">
+            <input type="radio" class="diff-radio" name="difficulty-end" value="easy" />
+            <span>Easy</span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" class="diff-radio" name="difficulty-end" value="normal" checked />
+            <span>Normal</span>
+          </label>
+          <label class="diff-option">
+            <input type="radio" class="diff-radio" name="difficulty-end" value="hard" />
+            <span>Hard</span>
+          </label>
+        </div>
+      </div>
+      <button type="button" id="restart-btn">Play Again</button>
+    </div>
+  </div>
+  <canvas id="game-canvas"></canvas>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
